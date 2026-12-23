@@ -1,0 +1,188 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://game_2d/player/player_2d.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://game_2d/items/coin_2d.tscn" id="3_coin"]
+[ext_resource type="PackedScene" path="res://game_modes/collect.tscn" id="4_collect"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwall"]
+size = Vector2(1700, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vwall"]
+size = Vector2(50, 1100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
+size = Vector2(80, 80)
+
+[node name="Arena2D" type="Node2D"]
+script = ExtResource("1_level")
+player_scene = ExtResource("2_player")
+
+[node name="Floor" type="Polygon2D" parent="."]
+z_index = -1
+color = Color(0.36, 0.42, 0.36, 1)
+polygon = PackedVector2Array(-800, -500, 800, -500, 800, 500, -800, 500)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="North" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, -525)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/North"]
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="Visual" type="Polygon2D" parent="Walls/North"]
+color = Color(0.68, 0.68, 0.7, 1)
+polygon = PackedVector2Array(-850.0, -25.0, 850.0, -25.0, 850.0, 25.0, -850.0, 25.0)
+
+[node name="South" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, 525)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/South"]
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="Visual" type="Polygon2D" parent="Walls/South"]
+color = Color(0.68, 0.68, 0.7, 1)
+polygon = PackedVector2Array(-850.0, -25.0, 850.0, -25.0, 850.0, 25.0, -850.0, 25.0)
+
+[node name="East" type="StaticBody2D" parent="Walls"]
+position = Vector2(825, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/East"]
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="Visual" type="Polygon2D" parent="Walls/East"]
+color = Color(0.68, 0.68, 0.7, 1)
+polygon = PackedVector2Array(-25.0, -550.0, 25.0, -550.0, 25.0, 550.0, -25.0, 550.0)
+
+[node name="West" type="StaticBody2D" parent="Walls"]
+position = Vector2(-825, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/West"]
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="Visual" type="Polygon2D" parent="Walls/West"]
+color = Color(0.68, 0.68, 0.7, 1)
+polygon = PackedVector2Array(-25.0, -550.0, 25.0, -550.0, 25.0, 550.0, -25.0, 550.0)
+
+[node name="Crates" type="Node2D" parent="."]
+
+[node name="Crate0" type="StaticBody2D" parent="Crates"]
+position = Vector2(450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crates/Crate0"]
+shape = SubResource("RectangleShape2D_crate")
+
+[node name="Visual" type="Polygon2D" parent="Crates/Crate0"]
+color = Color(0.85, 0.5, 0.2, 1)
+polygon = PackedVector2Array(-40.0, -40.0, 40.0, -40.0, 40.0, 40.0, -40.0, 40.0)
+
+[node name="Crate1" type="StaticBody2D" parent="Crates"]
+position = Vector2(-450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crates/Crate1"]
+shape = SubResource("RectangleShape2D_crate")
+
+[node name="Visual" type="Polygon2D" parent="Crates/Crate1"]
+color = Color(0.85, 0.5, 0.2, 1)
+polygon = PackedVector2Array(-40.0, -40.0, 40.0, -40.0, 40.0, 40.0, -40.0, 40.0)
+
+[node name="Crate2" type="StaticBody2D" parent="Crates"]
+position = Vector2(620, -380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crates/Crate2"]
+shape = SubResource("RectangleShape2D_crate")
+
+[node name="Visual" type="Polygon2D" parent="Crates/Crate2"]
+color = Color(0.85, 0.5, 0.2, 1)
+polygon = PackedVector2Array(-40.0, -40.0, 40.0, -40.0, 40.0, 40.0, -40.0, 40.0)
+
+[node name="Crate3" type="StaticBody2D" parent="Crates"]
+position = Vector2(-620, 380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crates/Crate3"]
+shape = SubResource("RectangleShape2D_crate")
+
+[node name="Visual" type="Polygon2D" parent="Crates/Crate3"]
+color = Color(0.85, 0.5, 0.2, 1)
+polygon = PackedVector2Array(-40.0, -40.0, 40.0, -40.0, 40.0, 40.0, -40.0, 40.0)
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Coin0" parent="Coins" instance=ExtResource("3_coin")]
+position = Vector2(250, 0)
+coin_id = 0
+
+[node name="Coin1" parent="Coins" instance=ExtResource("3_coin")]
+position = Vector2(125, 216.506)
+coin_id = 1
+
+[node name="Coin2" parent="Coins" instance=ExtResource("3_coin")]
+position = Vector2(-125, 216.506)
+coin_id = 2
+
+[node name="Coin3" parent="Coins" instance=ExtResource("3_coin")]
+position = Vector2(-250, 0)
+coin_id = 3
+
+[node name="Coin4" parent="Coins" instance=ExtResource("3_coin")]
+position = Vector2(-125, -216.506)
+coin_id = 4
+
+[node name="Coin5" parent="Coins" instance=ExtResource("3_coin")]
+position = Vector2(125, -216.506)
+coin_id = 5
+
+[node name="Coin6" parent="Coins" instance=ExtResource("3_coin")]
+position = Vector2(363.731, 210)
+coin_id = 6
+
+[node name="Coin7" parent="Coins" instance=ExtResource("3_coin")]
+position = Vector2(0, 420)
+coin_id = 7
+
+[node name="Coin8" parent="Coins" instance=ExtResource("3_coin")]
+position = Vector2(-363.731, 210)
+coin_id = 8
+
+[node name="Coin9" parent="Coins" instance=ExtResource("3_coin")]
+position = Vector2(-363.731, -210)
+coin_id = 9
+
+[node name="Coin10" parent="Coins" instance=ExtResource("3_coin")]
+position = Vector2(0, -420)
+coin_id = 10
+
+[node name="Coin11" parent="Coins" instance=ExtResource("3_coin")]
+position = Vector2(363.731, -210)
+coin_id = 11
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Spawn0" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(120.0, 0.0)
+
+[node name="Spawn1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(84.853, 84.853)
+
+[node name="Spawn2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(0.0, 120.0)
+
+[node name="Spawn3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-84.853, 84.853)
+
+[node name="Spawn4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-120.0, 0.0)
+
+[node name="Spawn5" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-84.853, -84.853)
+
+[node name="Spawn6" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-0.0, -120.0)
+
+[node name="Spawn7" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(84.853, -84.853)
+
+[node name="Collect" parent="." instance=ExtResource("4_collect")]
+return_level = &"lobby"
+coin_reach = 48.0

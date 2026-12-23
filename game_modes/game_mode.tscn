@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game_modes/game_mode.gd" id="1_mode"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_mode"]
+properties/0/path = NodePath(".:winner_peer")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:result_text")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:state")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:seconds_left")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+
+[node name="GameMode" type="Node"]
+script = ExtResource("1_mode")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_mode")

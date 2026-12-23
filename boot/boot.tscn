@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://boot/boot.gd" id="1_boot"]
+[ext_resource type="PackedScene" path="res://menu/menu.tscn" id="2_menu"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="3_hud"]
+
+[node name="Boot" type="CanvasLayer"]
+script = ExtResource("1_boot")
+
+[node name="Menu" parent="." instance=ExtResource("2_menu")]
+visible = false
+
+[node name="Hud" parent="." instance=ExtResource("3_hud")]
+visible = false

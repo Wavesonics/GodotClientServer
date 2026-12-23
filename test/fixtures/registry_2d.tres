@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="LevelRegistry" format=3]
+
+[ext_resource type="Script" path="res://levels/level_registry.gd" id="1_registry"]
+[ext_resource type="Script" path="res://levels/level_entry.gd" id="2_entry"]
+
+[sub_resource type="Resource" id="Resource_lobby"]
+script = ExtResource("2_entry")
+id = &"lobby"
+display_name = "Lobby"
+scene_path = "res://test/fixtures/empty_level_2d.tscn"
+selectable = false
+
+[sub_resource type="Resource" id="Resource_other"]
+script = ExtResource("2_entry")
+id = &"other"
+display_name = "Other"
+scene_path = "res://test/fixtures/empty_level_2d.tscn"
+
+[resource]
+script = ExtResource("1_registry")
+entries = Array[ExtResource("2_entry")]([SubResource("Resource_lobby"), SubResource("Resource_other")])

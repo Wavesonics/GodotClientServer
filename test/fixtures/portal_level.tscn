@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://test/fixtures/portal_level.gd" id="1_portal"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_portal"]
+size = Vector3(2, 0.5, 2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ball"]
+radius = 0.1
+
+[node name="PortalLevel" type="Node"]
+script = ExtResource("1_portal")
+
+[node name="Portal" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Portal"]
+shape = SubResource("BoxShape3D_portal")
+
+[node name="Ball" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball"]
+shape = SubResource("SphereShape3D_ball")

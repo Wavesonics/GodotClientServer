@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game_3d/items/coin_3d.gd" id="1_coin"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_coin"]
+radius = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_coin"]
+albedo_color = Color(1, 0.8, 0.15, 1)
+metallic = 0.8
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.4, 0.3, 0.05, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_coin"]
+material = SubResource("StandardMaterial3D_coin")
+top_radius = 0.35
+bottom_radius = 0.35
+height = 0.08
+
+[node name="Coin3D" type="Area3D" groups=["coins"]]
+script = ExtResource("1_coin")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_coin")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_coin")

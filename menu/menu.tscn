@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://menu/menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://menu/game_list.gd" id="2_games"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11, 0.12, 0.15, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Columns" type="HBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Main" type="VBoxContainer" parent="Center/Columns"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Center/Columns/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Client Server Template"
+
+[node name="NameLabel" type="Label" parent="Center/Columns/Main"]
+layout_mode = 2
+text = "Your name"
+
+[node name="NameField" type="LineEdit" parent="Center/Columns/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Player"
+
+[node name="NameNote" type="Label" parent="Center/Columns/Main"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+
+[node name="HostButton" type="Button" parent="Center/Columns/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Host a game"
+
+[node name="AddressLabel" type="Label" parent="Center/Columns/Main"]
+layout_mode = 2
+text = "Server address"
+
+[node name="AddressRow" type="HBoxContainer" parent="Center/Columns/Main"]
+layout_mode = 2
+
+[node name="AddressField" type="LineEdit" parent="Center/Columns/Main/AddressRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "host or host:port"
+
+[node name="JoinButton" type="Button" parent="Center/Columns/Main/AddressRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Join"
+
+[node name="Recent" type="VBoxContainer" parent="Center/Columns/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Status" type="Label" parent="Center/Columns/Main"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="CancelButton" type="Button" parent="Center/Columns/Main"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Cancel"
+
+[node name="QuitButton" type="Button" parent="Center/Columns/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quit"
+
+[node name="Lan" type="VBoxContainer" parent="Center/Columns"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LanLabel" type="Label" parent="Center/Columns/Lan"]
+layout_mode = 2
+text = "Games"
+
+[node name="GameList" type="VBoxContainer" parent="Center/Columns/Lan"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+script = ExtResource("2_games")

@@ -1,0 +1,187 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://game_3d/player/player_3d.tscn" id="2_player"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_lobby"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.42, 0.44, 0.46, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.68, 0.68, 0.7, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_crate"]
+albedo_color = Color(0.85, 0.5, 0.2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(64, 1, 64)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(64, 1, 64)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(66, 3, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+material = SubResource("StandardMaterial3D_wall")
+size = Vector3(66, 3, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_crate"]
+size = Vector3(2, 0.8, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_crate"]
+material = SubResource("StandardMaterial3D_crate")
+size = Vector3(2, 0.8, 2)
+
+[node name="Lobby3D" type="Node"]
+script = ExtResource("1_level")
+player_scene = ExtResource("2_player")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_lobby")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.9, 0.6, 0)
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="Walls" type="Node" parent="."]
+
+[node name="North" type="StaticBody3D" parent="Walls"]
+position = Vector3(0, 1.5, -32.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/North"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/North"]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="South" type="StaticBody3D" parent="Walls"]
+position = Vector3(0, 1.5, 32.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/South"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/South"]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="East" type="StaticBody3D" parent="Walls"]
+position = Vector3(32.5, 1.5, 0)
+rotation = Vector3(0, 1.5707964, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/East"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/East"]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="West" type="StaticBody3D" parent="Walls"]
+position = Vector3(-32.5, 1.5, 0)
+rotation = Vector3(0, 1.5707964, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/West"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/West"]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="Crates" type="Node" parent="."]
+
+[node name="Crate0" type="StaticBody3D" parent="Crates"]
+position = Vector3(10, 0.4, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crates/Crate0"]
+shape = SubResource("BoxShape3D_crate")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Crates/Crate0"]
+mesh = SubResource("BoxMesh_crate")
+
+[node name="Crate1" type="StaticBody3D" parent="Crates"]
+position = Vector3(-10, 0.4, 10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crates/Crate1"]
+shape = SubResource("BoxShape3D_crate")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Crates/Crate1"]
+mesh = SubResource("BoxMesh_crate")
+
+[node name="Crate2" type="StaticBody3D" parent="Crates"]
+position = Vector3(13, 0.4, 11)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crates/Crate2"]
+shape = SubResource("BoxShape3D_crate")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Crates/Crate2"]
+mesh = SubResource("BoxMesh_crate")
+
+[node name="Crate3" type="StaticBody3D" parent="Crates"]
+position = Vector3(-12, 0.4, -13)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crates/Crate3"]
+shape = SubResource("BoxShape3D_crate")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Crates/Crate3"]
+mesh = SubResource("BoxMesh_crate")
+
+[node name="Crate4" type="StaticBody3D" parent="Crates"]
+position = Vector3(0, 0.4, -14)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crates/Crate4"]
+shape = SubResource("BoxShape3D_crate")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Crates/Crate4"]
+mesh = SubResource("BoxMesh_crate")
+
+[node name="Crate5" type="StaticBody3D" parent="Crates"]
+position = Vector3(15, 0.4, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crates/Crate5"]
+shape = SubResource("BoxShape3D_crate")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Crates/Crate5"]
+mesh = SubResource("BoxMesh_crate")
+
+[node name="SpawnPoints" type="Node" parent="."]
+
+[node name="Spawn0" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="Spawn1" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 2.828427, 0, 2.828427)
+
+[node name="Spawn2" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4, 0, 0)
+
+[node name="Spawn3" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 2.828427, 0, -2.828427)
+
+[node name="Spawn4" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -4)
+
+[node name="Spawn5" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(-0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, -0.707107, -2.828427, 0, -2.828427)
+
+[node name="Spawn6" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4, 0, 0)
+
+[node name="Spawn7" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -2.828427, 0, 2.828427)

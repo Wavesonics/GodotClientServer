@@ -1,6 +1,7 @@
-
-# Godot-specific ignores
+# Godot 4+ specific ignores
+.godot/
 .import/
+export.cfg
 
 # Imported translations (automatically generated from CSV files)
 *.translation
@@ -10,9 +11,11 @@
 data_*/
 mono_crash.*.json
 
-# System/tool-specific ignores
-.directory
-*~
+# GdUnit4 test reports
+reports/
 
-export
-export/*
+# System/tool-specific ignores
+.DS_Store
+
+# Export output
+build/

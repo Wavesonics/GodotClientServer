@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game_2d/player/player_2d.gd" id="1_player"]
+[ext_resource type="Script" path="res://game_2d/player/player_motor_2d.gd" id="2_motor"]
+[ext_resource type="Script" path="res://player/player_sync.gd" id="3_sync"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="4_icon"]
+
+[sub_resource type="Resource" id="Resource_motor"]
+script = ExtResource("2_motor")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 20.0
+
+[node name="Player2D" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_player")
+motor = SubResource("Resource_motor")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_icon")
+
+[node name="NameTag" type="Label" parent="."]
+offset_left = -60.0
+offset_top = -52.0
+offset_right = 60.0
+offset_bottom = -29.0
+horizontal_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Sync" type="Node" parent="."]
+script = ExtResource("3_sync")

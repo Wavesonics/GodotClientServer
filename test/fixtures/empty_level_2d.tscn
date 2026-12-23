@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="1_level"]
+[ext_resource type="Script" path="res://test/fixtures/announcer.gd" id="2_announcer"]
+
+[node name="EmptyLevel2D" type="Node"]
+script = ExtResource("1_level")
+
+[node name="SpawnPoints" type="Node" parent="."]
+
+[node name="Spawn0" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(64, 0)
+
+[node name="Spawn1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(0, 64)
+
+[node name="Spawn2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-64, 0)
+
+[node name="Spawn3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(0, -64)
+
+[node name="Announcer" type="Node" parent="."]
+script = ExtResource("2_announcer")

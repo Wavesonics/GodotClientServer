@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud.gd" id="1_hud"]
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="Side" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 252.0
+offset_bottom = 52.0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Side"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Rows" type="VBoxContainer" parent="Side/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="LevelName" type="Label" parent="Side/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+
+[node name="Roster" type="Label" parent="Side/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HostControls" type="VBoxContainer" parent="Side/Margin/Rows"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LevelPicker" type="OptionButton" parent="Side/Margin/Rows/HostControls"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+
+[node name="StartButton" type="Button" parent="Side/Margin/Rows/HostControls"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Start"
+
+[node name="LeaveButton" type="Button" parent="Side/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Leave"
+
+[node name="Round" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 12.0
+offset_right = 200.0
+offset_bottom = 80.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Clock" type="Label" parent="Round"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="Result" type="Label" parent="Round"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="Chat" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -212.0
+offset_right = 412.0
+offset_bottom = -12.0
+grow_vertical = 0
+mouse_filter = 2
+alignment = 2
+
+[node name="ChatLog" type="Label" parent="Chat"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+autowrap_mode = 3
+vertical_alignment = 2
+clip_text = true
+size_flags_vertical = 3
+
+[node name="ChatInput" type="LineEdit" parent="Chat"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+placeholder_text = "Say something (Enter to send, Escape to cancel)"
+max_length = 200

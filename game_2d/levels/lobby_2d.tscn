@@ -1,0 +1,152 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://game_2d/player/player_2d.tscn" id="2_player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwall"]
+size = Vector2(1700, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vwall"]
+size = Vector2(50, 1100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
+size = Vector2(80, 80)
+
+[node name="Lobby2D" type="Node2D"]
+script = ExtResource("1_level")
+player_scene = ExtResource("2_player")
+
+[node name="Floor" type="Polygon2D" parent="."]
+z_index = -1
+color = Color(0.42, 0.44, 0.46, 1)
+polygon = PackedVector2Array(-800, -500, 800, -500, 800, 500, -800, 500)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="North" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, -525)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/North"]
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="Visual" type="Polygon2D" parent="Walls/North"]
+color = Color(0.68, 0.68, 0.7, 1)
+polygon = PackedVector2Array(-850.0, -25.0, 850.0, -25.0, 850.0, 25.0, -850.0, 25.0)
+
+[node name="South" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, 525)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/South"]
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="Visual" type="Polygon2D" parent="Walls/South"]
+color = Color(0.68, 0.68, 0.7, 1)
+polygon = PackedVector2Array(-850.0, -25.0, 850.0, -25.0, 850.0, 25.0, -850.0, 25.0)
+
+[node name="East" type="StaticBody2D" parent="Walls"]
+position = Vector2(825, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/East"]
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="Visual" type="Polygon2D" parent="Walls/East"]
+color = Color(0.68, 0.68, 0.7, 1)
+polygon = PackedVector2Array(-25.0, -550.0, 25.0, -550.0, 25.0, 550.0, -25.0, 550.0)
+
+[node name="West" type="StaticBody2D" parent="Walls"]
+position = Vector2(-825, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/West"]
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="Visual" type="Polygon2D" parent="Walls/West"]
+color = Color(0.68, 0.68, 0.7, 1)
+polygon = PackedVector2Array(-25.0, -550.0, 25.0, -550.0, 25.0, 550.0, -25.0, 550.0)
+
+[node name="Crates" type="Node2D" parent="."]
+
+[node name="Crate0" type="StaticBody2D" parent="Crates"]
+position = Vector2(300, -250)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crates/Crate0"]
+shape = SubResource("RectangleShape2D_crate")
+
+[node name="Visual" type="Polygon2D" parent="Crates/Crate0"]
+color = Color(0.85, 0.5, 0.2, 1)
+polygon = PackedVector2Array(-40.0, -40.0, 40.0, -40.0, 40.0, 40.0, -40.0, 40.0)
+
+[node name="Crate1" type="StaticBody2D" parent="Crates"]
+position = Vector2(-300, 250)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crates/Crate1"]
+shape = SubResource("RectangleShape2D_crate")
+
+[node name="Visual" type="Polygon2D" parent="Crates/Crate1"]
+color = Color(0.85, 0.5, 0.2, 1)
+polygon = PackedVector2Array(-40.0, -40.0, 40.0, -40.0, 40.0, 40.0, -40.0, 40.0)
+
+[node name="Crate2" type="StaticBody2D" parent="Crates"]
+position = Vector2(380, 280)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crates/Crate2"]
+shape = SubResource("RectangleShape2D_crate")
+
+[node name="Visual" type="Polygon2D" parent="Crates/Crate2"]
+color = Color(0.85, 0.5, 0.2, 1)
+polygon = PackedVector2Array(-40.0, -40.0, 40.0, -40.0, 40.0, 40.0, -40.0, 40.0)
+
+[node name="Crate3" type="StaticBody2D" parent="Crates"]
+position = Vector2(-360, -300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crates/Crate3"]
+shape = SubResource("RectangleShape2D_crate")
+
+[node name="Visual" type="Polygon2D" parent="Crates/Crate3"]
+color = Color(0.85, 0.5, 0.2, 1)
+polygon = PackedVector2Array(-40.0, -40.0, 40.0, -40.0, 40.0, 40.0, -40.0, 40.0)
+
+[node name="Crate4" type="StaticBody2D" parent="Crates"]
+position = Vector2(0, -340)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crates/Crate4"]
+shape = SubResource("RectangleShape2D_crate")
+
+[node name="Visual" type="Polygon2D" parent="Crates/Crate4"]
+color = Color(0.85, 0.5, 0.2, 1)
+polygon = PackedVector2Array(-40.0, -40.0, 40.0, -40.0, 40.0, 40.0, -40.0, 40.0)
+
+[node name="Crate5" type="StaticBody2D" parent="Crates"]
+position = Vector2(450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crates/Crate5"]
+shape = SubResource("RectangleShape2D_crate")
+
+[node name="Visual" type="Polygon2D" parent="Crates/Crate5"]
+color = Color(0.85, 0.5, 0.2, 1)
+polygon = PackedVector2Array(-40.0, -40.0, 40.0, -40.0, 40.0, 40.0, -40.0, 40.0)
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Spawn0" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(120.0, 0.0)
+
+[node name="Spawn1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(84.853, 84.853)
+
+[node name="Spawn2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(0.0, 120.0)
+
+[node name="Spawn3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-84.853, 84.853)
+
+[node name="Spawn4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-120.0, 0.0)
+
+[node name="Spawn5" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-84.853, -84.853)
+
+[node name="Spawn6" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-0.0, -120.0)
+
+[node name="Spawn7" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(84.853, -84.853)

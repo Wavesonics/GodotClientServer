@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://game_modes/game_mode.tscn" id="2_mode"]
+[ext_resource type="Script" path="res://test/game_modes/counting_mode.gd" id="3_counting"]
+
+[node name="CountingLevel" type="Node"]
+script = ExtResource("1_level")
+
+[node name="CountingMode" parent="." instance=ExtResource("2_mode")]
+script = ExtResource("3_counting")
+result_seconds = 0.5
+return_level = &"lobby"

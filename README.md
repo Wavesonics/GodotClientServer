@@ -1,76 +1,87 @@
-# GodotClientServer
-**A project template for a Dedicated Server & Client within a single project.**
+# Client / Dedicated Server Multiplayer Template
 
+A Godot 4.7 multiplayer foundation in plain GDScript, built only on what Godot ships: ENet, `SceneMultiplayer`, `MultiplayerSpawner` and `MultiplayerSynchronizer`. No Steam, no backend, no account. One project runs as a client, as a player host, or as a headless dedicated server, in 2D or in 3D.
 
-## Why?
-There is already a good tutorial out there showing how to set up a dedicated server in Godot using two separate projects. This has a number of advantages. However, it has in my view one huge disadvantage: Maintainability.
+It does the parts every self-hosted game needs and tends to get wrong: a version check that refuses a peer with a reason, timeouts that survive level loads, late join, server-driven level changes, clean disconnects of every kind, rate limits on every client request, and a real dedicated server export with the visuals stripped.
 
-In a two project setup, you have to somehow keep shared logic in sync between the two projects. You can imagine a number of ways to do this, but I would massively prefer to just fix a bug once, and not have any steps to remember. Because I'll forget.
+The code is ordinary project code meant to be read and edited, not a sealed kit. You build your game on top of it.
 
-So this idea here is to have one Godot project, and keep as much of the code shared between client and server as possible.
+![The 3D lobby](screenshots/lobby_3d.png)
 
+## 2D or 3D
 
-## High level design
-This relies on an aspect of Godot's export system called "Features." Each export template specifies which Features it supports, such as Windows, 64 bit, PC vs Mobile, etc.
+The same netcode runs both. The example content comes as a complete 2D set (`game_2d/`) and a complete 3D set (`game_3d/`), and `level_registry` in `config/game_config.tres` picks one (3D by default):
 
-These are the built-in features, but Godot also allows you to specify your own custom features. So you could, for instance, have two different Windows Export Presets, and they could each contain different custom Features that you specify.
-
-Importantly, the presence of these features can be queried at runtime:
-
-``` OS.has_feature("X") ```
-
-You probably see where this is going now.
-
-We can have two different export templates, and each has it's own custom feature: `client` for one, and `server` for the other.
-
-Our `Main Scene` will be a simple `Entry` scene that detects which feature is present, and then launches into a different Scene accordingly.
-
-The Client will launch into a Main Menu, and the Server will launch into a Lobby scene, where it will open a port and begin listening for clients.
-
-
-# Project Structure
 ```
-root/
-|
-- common
-- client
-- server
+level_registry = "res://game_3d/level_registry.tres"    # or res://game_2d/level_registry.tres
 ```
 
-**common** contains the bulk of the game code. This is all of the code that runs on both client and server. This is where the real benefit of this architecture comes from.
+A real game keeps one set, deletes the other folder, and changes nothing else. See [2D and 3D](docs/guide/2d-and-3d.md).
 
+## Quick start
 
-## Client/Server specific code
-Each scene in `common` will have a corresponding inherited scene in both client and server. This allows you to do client or server specific stuff quite easily.
+1. Open the project in Godot 4.7 (standard build) and press Play. The menu opens.
+2. Type a name and press Host a game. Run a second instance (Debug > Customize Run Instances, or the command line below) and press Join on the game it finds on the LAN, or type `127.0.0.1`.
+3. Walk around in the lobby. The host picks the Arena in the HUD and presses Start; coins appear, the first to 10 or the leader when the clock runs out wins, and everyone returns to the lobby.
 
-The scenes are named to prevent confusion in an editor so:
-```
-common/Lobby.tscn
-client/ClientLobby.tscn
-server/ServerLobby.tscn
-```
+From the command line (arguments go after `--`):
 
-So the only trick here is that scene transitions must be in the inherited scenes, since the server will change to `ServerGame.tscn` and clients will change to `ClientGame.tscn`. This can be accomplished easily with overriden methods or signals.
-
-## Running on a headless machine
-If this was for some real game, the server likely would be on a headless machine. To accommodate this, we can use Godot's server export template. It is a graphicless version of Godot, and will not attempt to open a window or use any graphics API.
-
-This means you can easily run the dedicated server on a headless Linux box.
-
-https://godotengine.org/download/server
-
-## Exporting the Linux Server
-In the **Export Project** dialog, click on the **Linux Server** preset. Then export the pack file, not the full Export Template.
-
-You can then run the dedicated server as such:
-```
-./Godot_v3.2-stable_linux_server.64 --main-pack Server.pck
+```sh
+export GODOT_BIN=/path/to/Godot_v4.7.2-stable_linux.x86_64
+$GODOT_BIN --path . -- --host --player=Ada
+$GODOT_BIN --path . -- --join=127.0.0.1 --player=Bo
 ```
 
-## Down sides
-- This will still load all of the graphical assets, so it will not be as slim in memory as it could possibly be in the two project approach.
+Controls: WASD or the arrow keys to move, Space to jump (3D), click to capture the mouse and look in 3D (Escape releases it), Enter to chat.
 
-## Misc
-- This is shown working with a Lobby based game, but it could just as easily work with a join-in-progress type of game.
-- I'm not completely happy with how I split up the Network classes (BaseNetwork, ClientNetwork, ServerNetwork). So I may actualy get rid of that.
-- This is *NOT* Server authoratative. It could be in theory, and that is one big advantage I see is that all of the game logic is already running on the server.
+## Run modes
+
+| Mode | How |
+|---|---|
+| Client | Join in the menu, or `--join=<address>` |
+| Player host | Host in the menu, or `--host` |
+| Dedicated server | `--headless -- --server`, or any build with the `dedicated_server` feature tag |
+
+| Argument | Meaning |
+|---|---|
+| `--server` | Run a dedicated server |
+| `--host` | Host a game and play in it |
+| `--join=<address>` | Join `host`, `host:port` or `[ipv6]:port` |
+| `--port=<n>` | Port to listen on, or to join when the address names none (default 31000) |
+| `--name=<text>` | Name shown in the game list |
+| `--player=<name>` | Your player name; overrides the saved one |
+| `--level=<id>` | Level to start in |
+| `--max-players=<n>` | Player limit (default 8) |
+| `--public` | List the game on the public server list (needs `repository_url`) |
+| `--nolan` | Do not announce the game on the LAN |
+
+`tools/server.sh` runs a dedicated server with these arguments. The [dedicated server guide](docs/guide/dedicated-server.md) covers exporting, running it on a Linux box and opening ports.
+
+## Guides
+
+- [Getting started](docs/guide/getting-started.md): project layout, configuration, where to put your game.
+- [Networking](docs/guide/networking.md): the session, handshake, movement, timeouts, discovery.
+- [Levels](docs/guide/levels.md): adding a level and the level registry.
+- [Game modes](docs/guide/game-modes.md): the round base class and the Collect example.
+- [2D and 3D](docs/guide/2d-and-3d.md): switching, and what to delete.
+- [Dedicated server](docs/guide/dedicated-server.md): export, run, systemd, ports.
+- [Testing](docs/guide/testing.md): the unit tests and the server pack check.
+
+## Limits
+
+- Each client moves its own body and the server checks it (see [Networking](docs/guide/networking.md#movement)). That is a sanity check, not cheat resistance. Server-authoritative movement with client prediction is future work; the player is split so it can be added without a rewrite.
+- No NAT traversal, relay or hole punching: a server must be reachable, so forward its port. A public listing does not change that.
+- No web export (ENet does not run in a browser), accounts, matchmaking, persistence or host migration.
+- The example content is greybox.
+
+## Godot 3.x
+
+This project replaces the Godot 3.2 version of the same name (Asset Library #511). The 3.x code stays on the `godot-3` branch of this repository.
+
+## Addons
+
+`gdUnit4` (tests), `LANServerBroadcast` (LAN discovery) and `server_repository` (the optional public list, this project's own). Sources and licenses are in [`addons/README.md`](addons/README.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
